@@ -184,8 +184,8 @@ if (form) {
         throw new Error();
       }
 
-      status.className = 'status';
-      status.textContent = 'Thank you! Your enquiry has been sent.';
+      status.className = 'status ok';
+      status.textContent = 'Thank you! Your enquiry has been sent. We will get back to you shortly.';
       form.reset();
     } catch {
       status.className = 'status bad';

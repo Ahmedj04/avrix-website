@@ -596,6 +596,11 @@ input.err {
   min-height: 1em
 }
 
+.status.ok {
+  color: #0d7a46;
+  font-weight: 500;
+}
+
 .status.bad {
   color: var(--accent)
 }
