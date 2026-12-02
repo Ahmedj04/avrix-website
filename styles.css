@@ -667,6 +667,7 @@ input.err {
 }
 
 .privacy-contents {
+  --scrollbar-thumb: #8c887f;
   position: sticky;
   top: 92px;
   max-height: calc(100vh - 116px);
@@ -674,6 +675,33 @@ input.err {
   padding: 20px 24px;
   background: var(--bg);
   border: 1px solid var(--line)
+}
+
+.privacy-contents::-webkit-scrollbar {
+  width: 10px;
+  background: transparent
+}
+
+.privacy-contents::-webkit-scrollbar-button {
+  display: none
+}
+
+.privacy-contents::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 8px
+}
+
+.privacy-contents::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted)
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .privacy-contents {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent
+  }
 }
 
 .privacy-contents h2 {
