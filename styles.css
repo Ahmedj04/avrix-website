@@ -406,19 +406,12 @@ h3 {
 }
 
 .svc {
-  padding: 48px;
-  min-height: 340px;
-  display: flex;
-  flex-direction: column
-}
-
-.svc .num {
-  margin-bottom: auto
+  padding: 48px
 }
 
 .svc h3 {
   font-size: 2.1rem;
-  margin-top: 60px
+  margin-top: 24px
 }
 
 .svc.dark {
@@ -432,7 +425,7 @@ h3 {
 
 @media (width > 980px) {
   .services {
-    grid-template-rows: 1fr auto auto
+    grid-template-rows: repeat(3, auto)
   }
 
   .svc {
@@ -1013,8 +1006,7 @@ input.err {
   }
 
   .svc {
-    padding: 30px;
-    min-height: 0
+    padding: 30px
   }
 
   .foot-in {
