@@ -562,7 +562,8 @@ h3 {
 }
 
 .advisor-link,
-.contact-office-link {
+.contact-office-link,
+.team-link {
   text-decoration: underline;
   text-underline-offset: .2em
 }
@@ -699,10 +700,27 @@ input.err {
 }
 
 .foot-in {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 24px
+}
+
+.foot-links {
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: subgrid;
+  align-items: center
+}
+
+.foot-links a:last-child {
+  justify-self: end
+}
+
+@media (620px < width <= 1360px) {
+  .foot-links a:last-child {
+    margin-right: 56px
+  }
 }
 
 /* .foot-link,
@@ -1128,6 +1146,14 @@ input.err {
   }
 
   .foot-in {
-    flex-direction: column
+    grid-template-columns: 1fr;
+    padding-right: 84px
+  }
+
+  .foot-links {
+    display: flex;
+    grid-column: auto;
+    flex-wrap: wrap;
+    gap: 10px 24px
   }
 }

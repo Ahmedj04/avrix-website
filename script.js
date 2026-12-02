@@ -58,18 +58,22 @@ document.querySelectorAll('.reveal').forEach((el) => {
 });
 
 // Active Section Highlighting
-const navSections = [...links.querySelectorAll('a[href^="#"]:not(.btn)')]
-  .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
-  .filter(({ section }) => section);
+const navLinks = new Map([...links.querySelectorAll('a[href^="#"]:not(.btn)')]
+  .map(link => [link.hash.slice(1), link]));
 
-if (navSections.length) {
+if (navLinks.size) {
+  const sections = new Map([...document.querySelectorAll('main section[id]')]
+    .map(section => [section.id, section]));
   let activeLink;
   let scrollFrame = 0;
   let scrollSettleTimer = 0;
   let followingDestination = false;
 
   const positionIndicator = () => {
-    if (!activeLink) return;
+    if (!activeLink) {
+      links.style.removeProperty('--indicator-width');
+      return;
+    }
     const linkBounds = activeLink.getBoundingClientRect();
     const navBounds = links.getBoundingClientRect();
     links.style.setProperty('--indicator-offset', `${linkBounds.left - navBounds.left}px`);
@@ -79,19 +83,19 @@ if (navSections.length) {
   const highlight = (link) => {
     if (link === activeLink) return;
     activeLink?.removeAttribute('aria-current');
-    link.setAttribute('aria-current', 'location');
+    link?.setAttribute('aria-current', 'location');
     activeLink = link;
     positionIndicator();
   };
 
   const highlightFromScroll = () => {
     const activationLine = nav.offsetHeight + Math.min(window.innerHeight * .18, 96);
-    let current = navSections[0];
-    for (const entry of navSections) {
-      if (entry.section.getBoundingClientRect().top > activationLine) break;
-      current = entry;
+    let current;
+    for (const [id, section] of sections) {
+      if (section.getBoundingClientRect().top > activationLine) break;
+      current = navLinks.get(id);
     }
-    highlight(current.link);
+    highlight(current);
   };
 
   const resumeScrollTracking = () => {
@@ -107,29 +111,29 @@ if (navSections.length) {
     }, 150);
   };
 
-  const selectDestination = (link) => {
+  const selectDestination = (hash) => {
+    const id = hash.slice(1);
+    if (!sections.has(id)) return false;
+
     cancelAnimationFrame(scrollFrame);
     window.clearTimeout(scrollSettleTimer);
     scrollFrame = 0;
     followingDestination = true;
-    highlight(link);
+    highlight(navLinks.get(id));
+    return true;
   };
 
   const highlightFromHash = () => {
-    const destination = navSections.find(({ link }) => link.hash === window.location.hash);
-    if (destination) {
-      selectDestination(destination.link);
-    } else {
+    if (!selectDestination(window.location.hash)) {
       resumeScrollTracking();
       highlightFromScroll();
     }
   };
 
-  navSections.forEach(({ link }) => {
-    link.addEventListener('click', (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      selectDestination(link);
-    });
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) selectDestination(link.hash);
   });
 
   window.addEventListener('scroll', () => {
