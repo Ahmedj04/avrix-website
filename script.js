@@ -16,6 +16,17 @@ links.querySelectorAll('a').forEach((link) => {
   });
 });
 
+const privacyContents = document.getElementById('privacy-contents-details');
+if (privacyContents) {
+  const smallScreen = matchMedia('(max-width: 760px)');
+  const updateContents = () => {
+    privacyContents.open = !smallScreen.matches;
+  };
+
+  updateContents();
+  smallScreen.addEventListener('change', updateContents);
+}
+
 // Scroll Effects
 const onScroll = () => {
   nav.classList.toggle('scrolled', window.scrollY > 10);

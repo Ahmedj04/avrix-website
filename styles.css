@@ -709,6 +709,10 @@ input.err {
   margin-bottom: 12px
 }
 
+.privacy-contents summary {
+  display: none
+}
+
 .privacy-contents ol {
   padding-left: 1.35rem;
   font-size: .875rem
@@ -799,10 +803,49 @@ input.err {
 
   .privacy-contents {
     position: static;
-    max-height: none
+    max-height: none;
+    padding: 0
+  }
+
+  .privacy-contents h2 {
+    display: none
+  }
+
+  .privacy-contents summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    font: 600 1.15rem/1.25 "Space Grotesk", sans-serif;
+    cursor: pointer;
+    list-style: none
+  }
+
+  .privacy-contents summary::-webkit-details-marker {
+    display: none
+  }
+
+  .privacy-contents summary:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px
+  }
+
+  .privacy-contents summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg)
+  }
+
+  .privacy-contents details[open] summary::after {
+    transform: translateY(2px) rotate(225deg)
   }
 
   .privacy-contents ol {
+    margin: 0 24px 20px;
     columns: 160px 2;
     column-gap: 40px
   }
@@ -931,6 +974,15 @@ input.err {
     display: flex;
     margin-top: 24px;
     justify-content: center
+  }
+
+  .links a.mobile-privacy {
+    margin-top: 8px;
+    padding: 12px 0;
+    border-bottom: 0;
+    font-family: inherit;
+    font-size: .9rem;
+    color: var(--muted)
   }
 
   .band {
