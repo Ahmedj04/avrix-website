@@ -266,7 +266,7 @@ if (form) {
     status.textContent = '';
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/johnsnoww4000@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/3465037bae2578ae31d0b450c8b4ab8d', {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' }
