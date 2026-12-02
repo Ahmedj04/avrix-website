@@ -153,8 +153,22 @@ h3 {
 }
 
 .links {
+  position: relative;
   display: flex;
   gap: 26px
+}
+
+.links::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 0;
+  width: var(--indicator-width, 0px);
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  transform: translateX(var(--indicator-offset, 0px));
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), width .28s cubic-bezier(.22, 1, .36, 1)
 }
 
 .links a {
@@ -170,16 +184,13 @@ h3 {
   color: #fff
 }
 
-.links a:not(.btn):hover,
-.links a.active {
-  color: var(--ink)
+.links a:not(.btn) {
+  transition: color .18s ease
 }
 
-.links a.active::before {
-  content: "● ";
-  color: var(--accent);
-  font-size: .6rem;
-  vertical-align: middle
+.links a:not(.btn):hover,
+.links a[aria-current="location"] {
+  color: var(--ink)
 }
 
 .menu {
@@ -956,7 +967,9 @@ input.err {
 }
 
 @media (prefers-reduced-motion:reduce) {
-  * {
+  *,
+  .links::after,
+  .links a::before {
     animation: none !important;
     transition: none !important
   }
@@ -1032,12 +1045,38 @@ input.err {
     transform: none
   }
 
+  .links::after {
+    display: none
+  }
+
   .links a:not(.btn) {
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
     font-size: 1.6rem;
     font-family: "Space Grotesk";
     color: var(--ink)
+  }
+
+  .links a[href^="#"]:not(.btn) {
+    position: relative
+  }
+
+  .links a[href^="#"]:not(.btn)::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    width: 2px;
+    height: 18px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateY(-50%) scaleY(.45);
+    transition: opacity .18s ease, transform .23s ease
+  }
+
+  .links a[href^="#"][aria-current="location"]::before {
+    opacity: 1;
+    transform: translateY(-50%)
   }
 
   .mobile-only {

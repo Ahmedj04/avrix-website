@@ -58,24 +58,101 @@ document.querySelectorAll('.reveal').forEach((el) => {
 });
 
 // Active Section Highlighting
-const navLinks = [...links.querySelectorAll('a[href^="#"]:not(.btn)')];
-if (navLinks.length) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-          });
-        }
-      });
-    },
-    { rootMargin: '-45% 0px -50% 0px' }
-  );
+const navSections = [...links.querySelectorAll('a[href^="#"]:not(.btn)')]
+  .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+  .filter(({ section }) => section);
 
-  document.querySelectorAll('main section[id]').forEach((sec) => {
-    sectionObserver.observe(sec);
+if (navSections.length) {
+  let activeLink;
+  let scrollFrame = 0;
+  let scrollSettleTimer = 0;
+  let followingDestination = false;
+
+  const positionIndicator = () => {
+    if (!activeLink) return;
+    const linkBounds = activeLink.getBoundingClientRect();
+    const navBounds = links.getBoundingClientRect();
+    links.style.setProperty('--indicator-offset', `${linkBounds.left - navBounds.left}px`);
+    links.style.setProperty('--indicator-width', `${linkBounds.width}px`);
+  };
+
+  const highlight = (link) => {
+    if (link === activeLink) return;
+    activeLink?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'location');
+    activeLink = link;
+    positionIndicator();
+  };
+
+  const highlightFromScroll = () => {
+    const activationLine = nav.offsetHeight + Math.min(window.innerHeight * .18, 96);
+    let current = navSections[0];
+    for (const entry of navSections) {
+      if (entry.section.getBoundingClientRect().top > activationLine) break;
+      current = entry;
+    }
+    highlight(current.link);
+  };
+
+  const resumeScrollTracking = () => {
+    followingDestination = false;
+    window.clearTimeout(scrollSettleTimer);
+  };
+
+  const holdWhileScrolling = () => {
+    window.clearTimeout(scrollSettleTimer);
+    scrollSettleTimer = window.setTimeout(() => {
+      resumeScrollTracking();
+      highlightFromScroll();
+    }, 150);
+  };
+
+  const selectDestination = (link) => {
+    cancelAnimationFrame(scrollFrame);
+    window.clearTimeout(scrollSettleTimer);
+    scrollFrame = 0;
+    followingDestination = true;
+    highlight(link);
+  };
+
+  const highlightFromHash = () => {
+    const destination = navSections.find(({ link }) => link.hash === window.location.hash);
+    if (destination) {
+      selectDestination(destination.link);
+    } else {
+      resumeScrollTracking();
+      highlightFromScroll();
+    }
+  };
+
+  navSections.forEach(({ link }) => {
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      selectDestination(link);
+    });
   });
+
+  window.addEventListener('scroll', () => {
+    if (followingDestination) {
+      holdWhileScrolling();
+    } else if (!scrollFrame) {
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        highlightFromScroll();
+      });
+    }
+  }, { passive: true });
+
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(type => {
+    window.addEventListener(type, resumeScrollTracking, { passive: true });
+  });
+
+  window.addEventListener('hashchange', highlightFromHash);
+  new ResizeObserver(() => {
+    if (!followingDestination) highlightFromScroll();
+    positionIndicator();
+  }).observe(links);
+  highlightFromHash();
 }
 
 // Hero Background Flow Animation (Contour lines)
