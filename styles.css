@@ -627,6 +627,159 @@ input.err {
   gap: 10px
 }
 
+/* .foot-link,
+.privacy-copy a {
+  text-decoration: underline;
+  text-underline-offset: .2em
+} */
+
+.foot-link:hover {
+  color: var(--paper)
+}
+
+.privacy-page {
+  background: var(--paper)
+}
+
+.privacy-title {
+  padding: clamp(112px, 12vw, 160px) 0 clamp(36px, 6vw, 72px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line)
+}
+
+.privacy-title h1 {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  margin-bottom: 18px
+}
+
+.privacy-version {
+  color: var(--muted);
+  font-size: .85rem
+}
+
+.privacy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  padding-top: 48px;
+  padding-bottom: clamp(48px, 8vw, 96px)
+}
+
+.privacy-contents {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100vh - 116px);
+  overflow: auto;
+  padding: 20px 24px;
+  background: var(--bg);
+  border: 1px solid var(--line)
+}
+
+.privacy-contents h2 {
+  font-size: 1.15rem;
+  margin-bottom: 12px
+}
+
+.privacy-contents ol {
+  padding-left: 1.35rem;
+  font-size: .875rem
+}
+
+.privacy-contents li {
+  break-inside: avoid
+}
+
+.privacy-contents a {
+  display: block;
+  padding: 4px 0
+}
+
+.privacy-contents a:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+
+.privacy-copy section {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 16px
+}
+
+.privacy-copy section:first-child {
+  padding-top: 0;
+  border-top: 0
+}
+
+.privacy-copy h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+  margin-bottom: 14px
+}
+
+.privacy-copy p,
+.privacy-copy li,
+.privacy-copy td {
+  color: var(--muted)
+}
+
+.privacy-copy ul {
+  padding-left: 1.25rem
+}
+
+.privacy-copy li + li {
+  margin-top: 8px
+}
+
+.privacy-copy section > * + * {
+  margin-top: 14px
+}
+
+.privacy-copy h2 + * {
+  margin-top: 0
+}
+
+.privacy-copy table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .9rem;
+  overflow-wrap: anywhere
+}
+
+.privacy-copy th,
+.privacy-copy td {
+  border: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top
+}
+
+.privacy-copy th {
+  background: var(--bg)
+}
+
+.privacy-copy a {
+  color: var(--ink)
+}
+
+@media (max-width:760px) {
+  .privacy-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 28px
+  }
+
+  .privacy-contents {
+    position: static;
+    max-height: none
+  }
+
+  .privacy-contents ol {
+    columns: 160px 2;
+    column-gap: 40px
+  }
+}
+
 .top {
   position: fixed;
   right: 22px;
@@ -725,6 +878,7 @@ input.err {
     left: 0;
     right: 0;
     bottom: 0;
+    overflow-y: auto;
     background: var(--bg);
     flex-direction: column;
     gap: 0;

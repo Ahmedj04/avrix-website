@@ -19,13 +19,13 @@ links.querySelectorAll('a').forEach((link) => {
 // Scroll Effects
 const onScroll = () => {
   nav.classList.toggle('scrolled', window.scrollY > 10);
-  topBtn.classList.toggle('show', window.scrollY > 600);
+  topBtn?.classList.toggle('show', window.scrollY > 600);
 };
 
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-topBtn.addEventListener('click', () => {
+topBtn?.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
@@ -47,23 +47,25 @@ document.querySelectorAll('.reveal').forEach((el) => {
 });
 
 // Active Section Highlighting
-const navLinks = [...links.querySelectorAll('a:not(.btn)')];
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-        });
-      }
-    });
-  },
-  { rootMargin: '-45% 0px -50% 0px' }
-);
+const navLinks = [...links.querySelectorAll('a[href^="#"]:not(.btn)')];
+if (navLinks.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        }
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' }
+  );
 
-document.querySelectorAll('main section[id]').forEach((sec) => {
-  sectionObserver.observe(sec);
-});
+  document.querySelectorAll('main section[id]').forEach((sec) => {
+    sectionObserver.observe(sec);
+  });
+}
 
 // Hero Background Flow Animation (Contour lines)
 const flowCanvas = document.querySelector('.hero-flow');
