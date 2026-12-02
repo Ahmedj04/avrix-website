@@ -377,13 +377,7 @@ h3 {
   gap: 30px;
   align-items: baseline;
   padding: 32px 0;
-  border-bottom: 1px solid var(--line);
-  transition: padding .3s, background .3s
-}
-
-.card:hover {
-  padding-left: 20px;
-  background: var(--bg)
+  border-bottom: 1px solid var(--line)
 }
 
 .card h3 {
@@ -403,10 +397,6 @@ h3 {
   letter-spacing: .14em;
   color: var(--muted);
   display: block
-}
-
-.card:hover .num {
-  color: var(--accent)
 }
 
 .services {
@@ -438,6 +428,19 @@ h3 {
 
 .svc.dark p {
   color: #a9a6a0
+}
+
+@media (width > 980px) {
+  .services {
+    grid-template-rows: 1fr auto auto
+  }
+
+  .svc {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-items: start
+  }
 }
 
 .center {
@@ -684,6 +687,14 @@ input.err {
   .services,
   .head {
     grid-template-columns: 1fr
+  }
+
+  #about .split {
+    row-gap: 28px
+  }
+
+  #about h2 {
+    margin-bottom: 0
   }
 
   .card {
