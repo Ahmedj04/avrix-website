@@ -394,6 +394,16 @@ h3 {
   border: 1px solid var(--line);
 }
 
+@media (hover: hover) {
+  .card.reveal {
+    transition: opacity .7s, transform .7s, box-shadow .2s ease
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 22px rgb(17 17 17 / 11%)
+  }
+}
+
 .card-icon {
   display: block;
   width: 44px;
