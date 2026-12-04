@@ -392,6 +392,7 @@ h3 {
 .card {
   padding: clamp(22px, 2.5vw, 30px);
   border: 1px solid var(--line);
+  border-radius: 6px
 }
 
 @media (hover: hover) {
